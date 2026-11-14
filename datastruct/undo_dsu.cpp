@@ -9,7 +9,7 @@ struct UndoDSU {
 	vector<pair<int*, int>> st;
 
 	UndoDSU(int n) : p(n), sz(n, 1) {
-		std::iota(p.begin(), p.end(), 0);
+		iota(p.begin(), p.end(), 0);
 	}
 
 	int root(int x) {
@@ -28,6 +28,9 @@ struct UndoDSU {
 		y = root(y);
 
 		if (x != y) {
+			if (sz[x] < sz[y])
+				swap(x, y);
+
 			st.emplace_back(&sz[x], sz[x]);
 			st.emplace_back(&p[y], p[y]);
 
