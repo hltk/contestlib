@@ -19,14 +19,11 @@ struct Tree {
 		while (k /= 2) t[k] = f(t[k * 2], t[k * 2 + 1]);
 	}
 	T query(int a, int b) { // [a, b)
-		T r = I;
-		static T buf[128];
-		int bufit = 0;
+		T l = I, r = I;
 		for (a += n, b += n; a < b; a /= 2, b /= 2) {
-			if (a & 1) r = f(r, t[a++]);
-			if (b & 1) buf[bufit++] = t[--b];
+			if (a & 1) l = f(l, t[a++]);
+			if (b & 1) r = f(t[--b], r);
 		}
-		for (int i = bufit - 1; i >= 0; --i) r = f(r, buf[i]);
-		return r;
+		return f(l, r);
 	}
 };
